@@ -1,0 +1,60 @@
+{% extends "base.html" %} {% block title %}Upload File - RT-LAB MATLAB{%
+endblock %} {% block content %}
+<div class="dashboard">
+  <nav class="navbar">
+    <div class="nav-brand">RT-LAB MATLAB</div>
+    <div class="nav-menu">
+      <span class="nav-user">{{ user.username }}</span>
+      <a href="/dashboard" class="btn btn-sm btn-secondary">Dashboard</a>
+      <a href="/logout" class="btn btn-sm btn-secondary">Logout</a>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <h1>Upload MATLAB File</h1>
+
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <div class="upload-box">
+      <form method="POST" action="/upload" enctype="multipart/form-data">
+        <div class="form-group">
+          <label for="file">Select .m file:</label>
+          <input type="file" id="file" name="file" accept=".m" required />
+        </div>
+
+        <div class="file-info">
+          <p><strong>File Requirements:</strong></p>
+          <ul>
+            <li>File type: .m (MATLAB script)</li>
+            <li>Maximum size: 10 MB</li>
+            <li>Must be compatible with MATLAB R2012b</li>
+            <li>RT-LAB v11 compatible functions supported</li>
+          </ul>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg">
+          Upload and Validate
+        </button>
+      </form>
+    </div>
+
+    <div class="info-section">
+      <h3>Supported RT-LAB Functions</h3>
+      <div class="function-list">
+        <code>OP_LOAD_MODEL</code>
+        <code>OP_BUILD_MODEL</code>
+        <code>OP_START_SIMULATION</code>
+        <code>OP_STOP_SIMULATION</code>
+        <code>OP_RESET_SIMULATION</code>
+        <code>OpalConnect</code>
+        <code>OpalLoadModel</code>
+        <code>OpalCompile</code>
+        <code>OpalExecute</code>
+        <code>OpalReset</code>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

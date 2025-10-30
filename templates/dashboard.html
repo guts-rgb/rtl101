@@ -1,0 +1,134 @@
+{% extends "base.html" %} {% block title %}Dashboard - RT-LAB MATLAB{% endblock
+%} {% block content %}
+<div class="dashboard">
+  <nav class="navbar">
+    <div class="nav-brand">RT-LAB MATLAB</div>
+    <div class="nav-menu">
+      <span class="nav-user">Welcome, {{ user.username }}</span>
+      <a href="/upload" class="btn btn-sm btn-primary">Upload File</a>
+      <a href="/logout" class="btn btn-sm btn-secondary">Logout</a>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <h1>Dashboard</h1>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">{{ stats.total }}</div>
+        <div class="stat-label">Total Uploads</div>
+      </div>
+      <div class="stat-card stat-success">
+        <div class="stat-value">{{ stats.validated }}</div>
+        <div class="stat-label">Validated</div>
+      </div>
+      <div class="stat-card stat-error">
+        <div class="stat-value">{{ stats.errors }}</div>
+        <div class="stat-label">Errors</div>
+      </div>
+      <div class="stat-card stat-warning">
+        <div class="stat-value">{{ stats.pending }}</div>
+        <div class="stat-label">Pending</div>
+      </div>
+    </div>
+
+    <h2>Recent Uploads</h2>
+
+    {% if uploads %}
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Filename</th>
+          <th>Status</th>
+          <th>Validation</th>
+          <th>RT-LAB Status</th>
+          <th>Uploaded</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for upload in uploads %}
+        <tr>
+          <td>{{ upload.filename }}</td>
+          <td>
+            <span class="badge badge-{{ upload.status }}"
+              >{{ upload.status }}</span
+            >
+          </td>
+          <td>
+            {% if upload.validation_status == 'valid' %}
+            <span class="badge badge-success">Valid</span>
+            {% elif upload.validation_status == 'invalid' %}
+            <span class="badge badge-error">Invalid</span>
+            {% else %}
+            <span class="badge badge-secondary">Not Validated</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if upload.rtlab_status %}
+            <span class="badge badge-info">{{ upload.rtlab_status }}</span>
+            {% else %} - {% endif %}
+          </td>
+          <td>{{ upload.created_at }}</td>
+          <td class="actions">
+            {% if not upload.validation_status %}
+            <a href="/validate/{{ upload.id }}" class="btn btn-xs btn-primary"
+              >Validate</a
+            >
+            {% endif %} {% if upload.validation_status == 'valid' %}
+            <button
+              onclick="loadModel({{ upload.id }})"
+              class="btn btn-xs btn-success"
+            >
+              Load to RT-LAB
+            </button>
+            {% endif %}
+
+            <form
+              method="POST"
+              action="/delete/{{ upload.id }}"
+              style="display: inline"
+            >
+              <button
+                type="submit"
+                class="btn btn-xs btn-danger"
+                onclick="return confirm('Delete this upload?')"
+              >
+                Delete
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+      <p>No uploads yet.</p>
+      <a href="/upload" class="btn btn-primary">Upload Your First File</a>
+    </div>
+    {% endif %}
+
+    <div class="rtlab-controls">
+      <h2>RT-LAB Controls</h2>
+      <div id="rtlab-status" class="status-box">Loading RT-LAB status...</div>
+      <div class="button-group">
+        <button onclick="rtlabBuild()" class="btn btn-primary">Build</button>
+        <button onclick="rtlabStart()" class="btn btn-success">Start</button>
+        <button onclick="rtlabStop()" class="btn btn-danger">Stop</button>
+        <button onclick="rtlabReset()" class="btn btn-warning">Reset</button>
+      </div>
+      <div id="rtlab-message" class="message-box"></div>
+    </div>
+  </div>
+</div>
+
+{% endblock %} {% block scripts %}
+<script src="/static/js/main.js"></script>
+<script>
+  // Load RT-LAB status on page load
+  window.onload = function () {
+    updateRTLabStatus();
+  };
+</script>
+{% endblock %}

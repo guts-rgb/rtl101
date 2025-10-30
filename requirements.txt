@@ -1,0 +1,113 @@
+# ============================================================================
+# RT-LAB MATLAB Web Application - Python 2.6.4 Compatible Requirements
+# ============================================================================
+# Target: Windows 8.1, Python 2.6.4, RT-LAB v11.0.8.13, MATLAB R2012b
+# Installation: Offline via pre-downloaded .whl files
+# ============================================================================
+
+# CRITICAL: Flask does NOT support Python 2.6!
+# We use a minimal custom WSGI framework instead
+
+# Core Dependencies (Python 2.6 Compatible)
+# ------------------------------------------
+
+# Werkzeug 0.9.6 - Last version supporting Python 2.6
+# Download: https://pypi.org/project/Werkzeug/0.9.6/#files
+Werkzeug==0.9.6
+
+# Jinja2 2.6 - Template engine (last Python 2.6 compatible)
+# Download: https://pypi.org/project/Jinja2/2.6/#files
+Jinja2==2.6
+
+# MarkupSafe 0.15 - Required by Jinja2
+# Download: https://pypi.org/project/MarkupSafe/0.15/#files
+MarkupSafe==0.15
+
+# Database
+# --------
+# We use Python 2.6's built-in sqlite3 module (no extra install needed)
+
+# Windows COM Support (for MATLAB R2012b via COM)
+# ------------------------------------------------
+# pywin32 build 218 - Last stable for Python 2.6
+# Download: https://sourceforge.net/projects/pywin32/files/pywin32/Build%20218/
+# File: pywin32-218.win32-py2.6.exe (for 32-bit Python 2.6)
+# File: pywin32-218.win-amd64-py2.6.exe (for 64-bit Python 2.6)
+pywin32==218
+
+# Security (Password Hashing)
+# ---------------------------
+# Python 2.6 built-in hashlib is sufficient, but we include passlib for better security
+# passlib 1.6.5 - Last version supporting Python 2.6
+# Download: https://pypi.org/project/passlib/1.6.5/#files
+passlib==1.6.5
+
+# RT-LAB Python API
+# -----------------
+# NOTE: This comes with RT-LAB v11 installation
+# Located at: C:\OPAL-RT\RT-LABv11\common\python\
+# Add to PYTHONPATH or copy to site-packages
+
+# ============================================================================
+# DOWNLOAD LOCATIONS FOR OFFLINE INSTALLATION
+# ============================================================================
+#
+# 1. Werkzeug 0.9.6
+#    https://pypi.org/project/Werkzeug/0.9.6/#files
+#    File: Werkzeug-0.9.6.tar.gz
+#
+# 2. Jinja2 2.6
+#    https://pypi.org/project/Jinja2/2.6/#files
+#    File: Jinja2-2.6.tar.gz
+#                                                        -----------------> setup toolbox 0.9.8 to be installed
+# 3. MarkupSafe 0.15
+#    https://pypi.org/project/MarkupSafe/0.15/#files
+#    File: MarkupSafe-0.15.tar.gz
+#
+# 4. pywin32 218
+#    https://sourceforge.net/projects/pywin32/files/pywin32/Build%20218/
+#    File: pywin32-218.win32-py2.6.exe (32-bit) OR
+#    File: pywin32-218.win-amd64-py2.6.exe (64-bit)
+#
+# 5. passlib 1.6.5
+#    https://pypi.org/project/passlib/1.6.5/#files
+#    File: passlib-1.6.5.tar.gz
+#
+# ============================================================================
+# OFFLINE INSTALLATION STEPS
+# ============================================================================
+#
+# Method 1: Using pip with local directory
+# -----------------------------------------
+# 1. Download all .tar.gz or .whl files to a folder (e.g., D:\dependencies)
+# 2. Run: python -m pip install --no-index --find-links=D:\dependencies -r requirements.txt
+#
+# Method 2: Manual installation from .tar.gz
+# ------------------------------------------
+# 1. Extract .tar.gz file
+# 2. cd into extracted folder
+# 3. Run: python setup.py install
+#
+# Method 3: pywin32 executable installer
+# ---------------------------------------
+# 1. Double-click the pywin32-218.xxxxx.exe file
+# 2. Follow installation wizard
+#
+# ============================================================================
+# BUILT-IN MODULES (No installation needed)
+# ============================================================================
+# - sqlite3 (database)
+# - hashlib (basic hashing)
+# - os, sys, datetime, json, etc. (standard library)
+#
+# ============================================================================
+
+# Optional: For better logging (Python 2.6 compatible)
+# -----------------------------------------------------
+# logging is built-in, no extra packages needed
+
+# ============================================================================
+# POST-INSTALLATION VERIFICATION
+# ============================================================================
+# Run: python -c "import werkzeug, jinja2, win32com.client; print 'OK'"
+# ============================================================================

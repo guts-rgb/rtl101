@@ -1,0 +1,99 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+proj/
+venv/
+ENV/
+env/
+.venv
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# Uploaded files
+
+
+# Results directory
+
+# IDE / Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Environment variables
+.env
+.env.local
+
+# MATLAB temporary files
+*.asv
+*.m~
+
+# Windows specific
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# RT-LAB specific
+*.mdl~
+*.slx~
+
+# Session files
+sessions/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Compressed files (only if generated)
+*.zip
+*.tar.gz
+*.rar
+
+# Test coverage
+.coverage
+htmlcov/

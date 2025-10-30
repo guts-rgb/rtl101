@@ -1,0 +1,99 @@
+{% extends "base.html" %} {% block title %}Validation Results - RT-LAB MATLAB{%
+endblock %} {% block content %}
+<div class="dashboard">
+  <nav class="navbar">
+    <div class="nav-brand">RT-LAB MATLAB</div>
+    <div class="nav-menu">
+      <span class="nav-user">{{ user.username }}</span>
+      <a href="/dashboard" class="btn btn-sm btn-secondary">Dashboard</a>
+      <a href="/logout" class="btn btn-sm btn-secondary">Logout</a>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <h1>Validation Results</h1>
+
+    <div class="file-header">
+      <h2>{{ upload.filename }}</h2>
+      <p>Uploaded: {{ upload.created_at }}</p>
+    </div>
+
+    {% if is_valid %}
+    <div class="alert alert-success">
+      <h3>✓ Validation Successful</h3>
+      <p>The file passed all validation checks and is ready for RT-LAB.</p>
+    </div>
+    {% else %}
+    <div class="alert alert-error">
+      <h3>✗ Validation Failed</h3>
+      <p>The file contains errors that must be fixed before use.</p>
+    </div>
+    {% endif %} {% if errors %}
+    <div class="validation-section">
+      <h3 class="error-heading">Errors ({{ errors|length }})</h3>
+      <ul class="error-list">
+        {% for error in errors %}
+        <li>{{ error }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %} {% if warnings %}
+    <div class="validation-section">
+      <h3 class="warning-heading">Warnings ({{ warnings|length }})</h3>
+      <ul class="warning-list">
+        {% for warning in warnings %}
+        <li>{{ warning }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <div class="validation-section">
+      <h3>File Information</h3>
+      <table class="info-table">
+        <tr>
+          <td><strong>Line Count:</strong></td>
+          <td>{{ info.line_count }}</td>
+        </tr>
+        <tr>
+          <td><strong>RT-LAB Compatible:</strong></td>
+          <td>
+            {% if info.has_rtlab %}
+            <span class="badge badge-success">Yes</span>
+            {% else %}
+            <span class="badge badge-warning"
+              >No RT-LAB functions detected</span
+            >
+            {% endif %}
+          </td>
+        </tr>
+        {% if info.rtlab_functions %}
+        <tr>
+          <td><strong>RT-LAB Functions Found:</strong></td>
+          <td>
+            {% for func in info.rtlab_functions %}
+            <code>{{ func }}</code>
+            {% endfor %}
+          </td>
+        </tr>
+        {% endif %}
+      </table>
+    </div>
+
+    <div class="action-buttons">
+      {% if is_valid %}
+      <button
+        onclick="loadToRTLab({{ upload.id }})"
+        class="btn btn-primary btn-lg"
+      >
+        Load to RT-LAB
+      </button>
+      {% endif %}
+      <a href="/dashboard" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %} {% block scripts %}
+<script src="/static/js/main.js"></script>
+{% endblock %}
